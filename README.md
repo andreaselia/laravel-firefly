@@ -13,6 +13,8 @@ The package ships with a frontend included, but by publishing the packages asset
 
 ## Installation
 
+The package supports Laravel 12 and 13 on PHP 8.2 or newer.
+
 Install the package:
 
 ```bash
