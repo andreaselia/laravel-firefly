@@ -7,6 +7,7 @@ use Firefly\Test\Fixtures\Discussion;
 use Firefly\Test\Fixtures\Group;
 use Firefly\Test\Fixtures\Post;
 use Firefly\Test\Fixtures\User;
+use Illuminate\Foundation\Application;
 use Spatie\Sluggable\SluggableServiceProvider;
 
 class TestCase extends \Orchestra\Testbench\TestCase
@@ -15,8 +16,6 @@ class TestCase extends \Orchestra\Testbench\TestCase
 
     /**
      * Setup the test environment.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -32,7 +31,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
     /**
      * Define environment setup.
      *
-     * @param  \Illuminate\Foundation\Application  $app
+     * @param  Application  $app
      * @return void
      */
     protected function getEnvironmentSetUp($app)
@@ -74,7 +73,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
     /**
      * Get package providers.
      *
-     * @param  \Illuminate\Foundation\Application  $app
+     * @param  Application  $app
      * @return array
      */
     protected function getPackageProviders($app)

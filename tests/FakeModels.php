@@ -2,32 +2,37 @@
 
 namespace Firefly\Test;
 
+use Firefly\Test\Fixtures\Discussion;
+use Firefly\Test\Fixtures\Group;
+use Firefly\Test\Fixtures\Post;
+use Firefly\Test\Fixtures\User;
+
 trait FakeModels
 {
     /**
-     * @var \Firefly\Test\Fixtures\User
+     * @var User
      */
     public $user;
 
     /**
-     * @var \Firefly\Test\Fixtures\Group
+     * @var Group
      */
     public $group;
 
     /**
-     * @var \Firefly\Test\Fixtures\Discussion
+     * @var Discussion
      */
     public $discussion;
 
     /**
-     * @var \Firefly\Test\Fixtures\Post
+     * @var Post
      */
     public $post;
 
     /**
      * Retrieve the test user.
      *
-     * @return \Firefly\Test\Fixtures\User
+     * @return User
      */
     public function getUser()
     {
@@ -37,7 +42,7 @@ trait FakeModels
     /**
      * Retrieve the test group.
      *
-     * @return \Firefly\Test\Fixtures\Group
+     * @return Group
      */
     public function getGroup()
     {
@@ -47,7 +52,7 @@ trait FakeModels
     /**
      * Retrieve the test $this->discussion.
      *
-     * @return \Firefly\Test\Fixtures\Discussion
+     * @return Discussion
      */
     public function getDiscussion()
     {
@@ -57,7 +62,7 @@ trait FakeModels
     /**
      * Retrieve the test post.
      *
-     * @return \Firefly\Test\Fixtures\Post
+     * @return Post
      */
     public function getPost()
     {

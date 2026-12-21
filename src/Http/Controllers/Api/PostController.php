@@ -9,20 +9,21 @@ use Firefly\Models\Discussion;
 use Firefly\Models\Post;
 use Firefly\Services\PostService;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PostController extends Controller
 {
     /**
      * Instance of the post service.
      *
-     * @var \Firefly\Services\PostService
+     * @var PostService
      */
     public $postService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\PostService  $service
+     * @param  PostService  $service
      */
     public function __construct(PostService $postService)
     {
@@ -32,9 +33,7 @@ class PostController extends Controller
     /**
      * Store the new post.
      *
-     * @param  \Firefly\Http\Requests\StorePostRequest  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function store(StorePostRequest $request, Discussion $discussion)
     {
@@ -48,11 +47,7 @@ class PostController extends Controller
     /**
      * Update the specified post.
      *
-     * @param  \Firefly\Http\Requests\UpdatePostRequest  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @param  $slug
-     * @param  \Firefly\Models\Post  $post
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function update(UpdatePostRequest $request, Discussion $discussion, $slug, Post $post)
     {
@@ -66,11 +61,7 @@ class PostController extends Controller
     /**
      * Delete the specified post.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @param  $slug
-     * @param  \Firefly\Models\Post  $post
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function delete(Request $request, Discussion $discussion, $slug, Post $post)
     {
