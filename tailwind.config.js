@@ -1,6 +1,7 @@
-module.exports = {
-    purge: [
-        './resources/views/**/*.blade.php'
+/** @type {import('tailwindcss').Config} */
+export default {
+    content: [
+        './resources/views/**/*.blade.php',
     ],
     plugins: [
         require('@tailwindcss/forms'),
