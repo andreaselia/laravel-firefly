@@ -11,9 +11,7 @@ class ReactionService
     /**
      * Add a new reaction, or delete it if it already exists.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Post  $post
-     * @return \Firefly\Models\Post
+     * @return Post
      */
     public function make(Request $request, Post $post)
     {
@@ -46,8 +44,7 @@ class ReactionService
     /**
      * Delete the specified reaction.
      *
-     * @param  \Firefly\Models\Reaction  $reaction
-     * @return \Firefly\Models\Post
+     * @return Post
      *
      * @throws \Exception
      */

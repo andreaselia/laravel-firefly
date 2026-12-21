@@ -3,8 +3,11 @@
 namespace Firefly\Http\Controllers\Api;
 
 use Firefly\Http\Controllers\Controller;
+use Firefly\Models\Discussion;
 use Firefly\Models\Post;
+use Firefly\Services\DiscussionService;
 use Firefly\Services\PostService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class CorrectPostController extends Controller
@@ -12,14 +15,14 @@ class CorrectPostController extends Controller
     /**
      * Instance of the post service.
      *
-     * @var \Firefly\Services\PostService
+     * @var PostService
      */
     public $postService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\DiscussionService  $service
+     * @param  DiscussionService  $service
      */
     public function __construct(PostService $postService)
     {
@@ -29,11 +32,9 @@ class CorrectPostController extends Controller
     /**
      * Mark the post as "correct".
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
+     * @param  Discussion  $discussion
      * @param  $slug
-     * @param  \Firefly\Models\Post  $post
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function store(Request $request, Post $post)
     {
@@ -47,11 +48,10 @@ class CorrectPostController extends Controller
     /**
      * Unmark the post as correct.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
+     * @param  Discussion  $discussion
      * @param  $slug
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\JsonResponse
+     * @param  Discussion  $discussion
+     * @return JsonResponse
      */
     public function delete(Request $request, Post $post)
     {

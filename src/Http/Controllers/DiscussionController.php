@@ -8,21 +8,23 @@ use Firefly\Http\Requests\UpdateDiscussionRequest;
 use Firefly\Models\Discussion;
 use Firefly\Models\Group;
 use Firefly\Services\DiscussionService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DiscussionController extends Controller
 {
     /**
      * Instance of the discussion service.
      *
-     * @var \Firefly\Services\DiscussionService
+     * @var DiscussionService
      */
     public $discussionService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\DiscussionService  $service
+     * @param  DiscussionService  $service
      */
     public function __construct(DiscussionService $discussionService)
     {
@@ -34,8 +36,7 @@ class DiscussionController extends Controller
     /**
      * Show the form for creating a new discussion.
      *
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function create(Group $group)
     {
@@ -47,9 +48,7 @@ class DiscussionController extends Controller
     /**
      * Store the new discussion.
      *
-     * @param  \Firefly\Http\Requests\StoreDiscussionRequest  $request
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function store(StoreDiscussionRequest $request, Group $group)
     {
@@ -63,8 +62,7 @@ class DiscussionController extends Controller
     /**
      * Show the specified discussion.
      *
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function show(Discussion $discussion, Request $request)
     {
@@ -82,9 +80,7 @@ class DiscussionController extends Controller
     /**
      * Show the form for editing a discussion.
      *
-     * @param  \Firefly\Models\Group  $group
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function edit(Group $group, Discussion $discussion)
     {
@@ -96,8 +92,7 @@ class DiscussionController extends Controller
     /**
      * Update the specified discussion.
      *
-     * @param  \Firefly\Http\Requests\UpdateDiscussionRequest  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function update(UpdateDiscussionRequest $request, Discussion $discussion)
     {
@@ -111,8 +106,7 @@ class DiscussionController extends Controller
     /**
      * Delete the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function delete(Request $request, Discussion $discussion)
     {
@@ -126,9 +120,7 @@ class DiscussionController extends Controller
     /**
      * Lock the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function lock(Request $request, Discussion $discussion)
     {
@@ -142,9 +134,7 @@ class DiscussionController extends Controller
     /**
      * Unlock the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function unlock(Request $request, Discussion $discussion)
     {
@@ -158,9 +148,7 @@ class DiscussionController extends Controller
     /**
      * Pin the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function pin(Request $request, Discussion $discussion)
     {
@@ -174,9 +162,7 @@ class DiscussionController extends Controller
     /**
      * Unpin the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function unpin(Request $request, Discussion $discussion)
     {

@@ -20,7 +20,6 @@ class PostAdded
     /**
      * Create a new event instance.
      *
-     * @param  Post  $post
      * @return void
      */
     public function __construct(Post $post)

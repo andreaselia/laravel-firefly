@@ -17,9 +17,7 @@ class DiscussionService
     /**
      * Make a new discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Group  $group
-     * @return \Firefly\Models\Discussion
+     * @return Discussion
      */
     public function make(Request $request, Group $group)
     {
@@ -52,9 +50,7 @@ class DiscussionService
     /**
      * Update the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Firefly\Models\Discussion
+     * @return Discussion
      */
     public function update(Request $request, Discussion $discussion)
     {
@@ -66,7 +62,6 @@ class DiscussionService
     /**
      * Delete the specified discussion.
      *
-     * @param  \Firefly\Models\Discussion  $discussion
      * @return bool|null
      *
      * @throws \Exception
@@ -78,9 +73,6 @@ class DiscussionService
 
     /**
      * Update a status of the specified discussion.
-     *
-     * @param  Discussion  $discussion
-     * @param  $type
      */
     public function updateState(Discussion $discussion, $type)
     {
@@ -94,7 +86,6 @@ class DiscussionService
     /**
      * Watch the specified discussion.
      *
-     * @param  \Firefly\Models\Discussion  $discussion
      * @param  Illuminate\Foundation\Auth\User  $user
      * @return bool|null
      *
@@ -108,7 +99,6 @@ class DiscussionService
     /**
      * Unwatch the specified discussion.
      *
-     * @param  \Firefly\Models\Discussion  $discussion
      * @param  Illuminate\Foundation\Auth\User  $user
      * @return bool|null
      *

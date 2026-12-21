@@ -14,14 +14,11 @@ class HtmlSanitizer
      */
     const ALLOWED_HTML = 'p,br,strong,b,em,i,u,s,ol,ul,li[class],a[href|target]';
 
-    /** @var \HTMLPurifier[] */
+    /** @var HTMLPurifier[] */
     protected static $purifiers = [];
 
     /**
      * Remove anything from the given HTML that isn't allowed.
-     *
-     * @param  string|null  $html
-     * @return string
      */
     public static function purify(?string $html): string
     {
@@ -30,8 +27,6 @@ class HtmlSanitizer
 
     /**
      * Get the configured purifier instance.
-     *
-     * @return \HTMLPurifier
      */
     protected static function purifier(): HTMLPurifier
     {

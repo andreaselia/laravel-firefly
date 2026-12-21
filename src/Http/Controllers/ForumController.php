@@ -5,13 +5,14 @@ namespace Firefly\Http\Controllers;
 use Firefly\Models\Discussion;
 use Firefly\Models\Group;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ForumController extends Controller
 {
     /**
      * Show the forum index.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function index(Request $request)
     {
