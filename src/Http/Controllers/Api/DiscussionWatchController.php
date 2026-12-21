@@ -5,6 +5,7 @@ namespace Firefly\Http\Controllers\Api;
 use Firefly\Http\Controllers\Controller;
 use Firefly\Models\Discussion;
 use Firefly\Services\DiscussionService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class DiscussionWatchController extends Controller
@@ -12,14 +13,14 @@ class DiscussionWatchController extends Controller
     /**
      * Instance of the discussion service.
      *
-     * @var \Firefly\Services\DiscussionService
+     * @var DiscussionService
      */
     public $discussionService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\DiscussionService  $service
+     * @param  DiscussionService  $service
      */
     public function __construct(DiscussionService $discussionService)
     {
@@ -31,9 +32,7 @@ class DiscussionWatchController extends Controller
     /**
      * Watch the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function store(Request $request, Discussion $discussion)
     {
@@ -47,9 +46,7 @@ class DiscussionWatchController extends Controller
     /**
      * Unwatch the specified discussion.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Discussion  $discussion
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function delete(Request $request, Discussion $discussion)
     {

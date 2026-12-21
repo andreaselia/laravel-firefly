@@ -9,7 +9,6 @@ class Features
     /**
      * Determine if the given feature is enabled.
      *
-     * @param  string  $feature
      * @return bool
      */
     public static function enabled(string $feature)
@@ -30,8 +29,6 @@ class Features
     /**
      * Get a specified option from a feature.
      *
-     * @param  string  $feature
-     * @param  string  $option
      * @return bool
      */
     public static function option(string $feature, string $option)
@@ -46,8 +43,6 @@ class Features
     /**
      * Magic method to check any feature with a has[FeatureName]Feature method call.
      *
-     * @param  $method
-     * @param  $arguments
      * @return bool
      *
      * @throws BadMethodCallException

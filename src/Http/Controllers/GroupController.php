@@ -6,21 +6,23 @@ use Firefly\Http\Requests\StoreGroupRequest;
 use Firefly\Http\Requests\UpdateGroupRequest;
 use Firefly\Models\Group;
 use Firefly\Services\GroupService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class GroupController extends Controller
 {
     /**
      * Instance of the group service.
      *
-     * @var \Firefly\Services\GroupService
+     * @var GroupService
      */
     public $groupService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\GroupService  $service
+     * @param  GroupService  $service
      */
     public function __construct(GroupService $groupService)
     {
@@ -32,7 +34,7 @@ class GroupController extends Controller
     /**
      * Show the groups index.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function index()
     {
@@ -45,7 +47,7 @@ class GroupController extends Controller
     /**
      * Show the form for creating a new group.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function create()
     {
@@ -55,8 +57,7 @@ class GroupController extends Controller
     /**
      * Store the new group.
      *
-     * @param  \Firefly\Http\Requests\StoreGroupRequest  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function store(StoreGroupRequest $request)
     {
@@ -70,9 +71,7 @@ class GroupController extends Controller
     /**
      * Show the discussions for the specified group.
      *
-     * @param  \Firefly\Models\Group  $group
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function show(Group $group, Request $request)
     {
@@ -91,8 +90,7 @@ class GroupController extends Controller
     /**
      * Show the form for editing a group.
      *
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function edit(Group $group)
     {
@@ -104,9 +102,7 @@ class GroupController extends Controller
     /**
      * Update the specified group.
      *
-     * @param  \Firefly\Http\Requests\UpdateGroupRequest  $request
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function update(UpdateGroupRequest $request, Group $group)
     {
@@ -120,9 +116,7 @@ class GroupController extends Controller
     /**
      * Delete the specified group.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function delete(Request $request, Group $group)
     {

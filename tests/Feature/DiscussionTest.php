@@ -8,6 +8,7 @@ use Firefly\Services\DiscussionService;
 use Firefly\Test\Fixtures\Discussion;
 use Firefly\Test\Fixtures\Post;
 use Firefly\Test\TestCase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class DiscussionTest extends TestCase
@@ -319,9 +320,9 @@ class DiscussionTest extends TestCase
             'corrected_at' => Carbon::now(),
         ]);
 
-        $request = new \Illuminate\Http\Request();
+        $request = new Request;
 
-        $view = (new DiscussionController(new DiscussionService()))->show($this->getDiscussion(), $request);
+        $view = (new DiscussionController(new DiscussionService))->show($this->getDiscussion(), $request);
         $data = $view->getData();
         $posts = $data['posts']->items();
 

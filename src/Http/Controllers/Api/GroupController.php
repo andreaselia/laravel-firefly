@@ -8,20 +8,21 @@ use Firefly\Http\Requests\UpdateGroupRequest;
 use Firefly\Models\Group;
 use Firefly\Services\GroupService;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class GroupController extends Controller
 {
     /**
      * Instance of the group service.
      *
-     * @var \Firefly\Services\GroupService
+     * @var GroupService
      */
     public $groupService;
 
     /**
      * Create a new instance of the controller.
      *
-     * @param  \Firefly\Services\GroupService  $service
+     * @param  GroupService  $service
      */
     public function __construct(GroupService $groupService)
     {
@@ -31,7 +32,7 @@ class GroupController extends Controller
     /**
      * Show the groups index.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index()
     {
@@ -44,8 +45,7 @@ class GroupController extends Controller
     /**
      * Store the new group.
      *
-     * @param  \Firefly\Http\Requests\StoreGroupRequest  $request
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function store(StoreGroupRequest $request)
     {
@@ -59,8 +59,7 @@ class GroupController extends Controller
     /**
      * Show the discussions for the specified group.
      *
-     * @param  \Firefly\Models\Group  $group
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function show(Group $group, Request $request)
     {
@@ -76,8 +75,7 @@ class GroupController extends Controller
     /**
      * Update the specified group.
      *
-     * @param  \Firefly\Http\Requests\UpdateGroupRequest  $request
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function update(UpdateGroupRequest $request, Group $group)
     {
@@ -91,8 +89,7 @@ class GroupController extends Controller
     /**
      * Delete the specified group.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function delete(Request $request, Group $group)
     {

@@ -12,8 +12,6 @@ class GroupPolicy
     /**
      * Determine whether the user can view the group.
      *
-     * @param  $user
-     * @param  \Firefly\Models\Group  $group
      * @return mixed
      */
     public function view($user, Group $group)
@@ -24,7 +22,6 @@ class GroupPolicy
     /**
      * Determine whether the user can create groups.
      *
-     * @param  $user
      * @return mixed
      */
     public function create($user)
@@ -35,8 +32,6 @@ class GroupPolicy
     /**
      * Determine whether the user can update the group.
      *
-     * @param  $user
-     * @param  \Firefly\Models\Group  $group
      * @return mixed
      */
     public function update($user, Group $group)
@@ -47,8 +42,6 @@ class GroupPolicy
     /**
      * Determine whether the user can delete the group.
      *
-     * @param  $user
-     * @param  \Firefly\Models\Group  $group
      * @return mixed
      */
     public function delete($user, Group $group)
@@ -59,8 +52,6 @@ class GroupPolicy
     /**
      * Determine whether the user can restore the group.
      *
-     * @param  $user
-     * @param  \Firefly\Models\Group  $group
      * @return mixed
      */
     public function restore($user, Group $group)
@@ -71,8 +62,6 @@ class GroupPolicy
     /**
      * Determine whether the user can permanently delete the group.
      *
-     * @param  $user
-     * @param  \Firefly\Models\Group  $group
      * @return mixed
      */
     public function forceDelete($user, Group $group)

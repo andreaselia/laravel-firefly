@@ -13,14 +13,12 @@ class ReactionController extends Controller
     /**
      * Instance of the discussion service.
      *
-     * @var \Firefly\Services\ReactionService
+     * @var ReactionService
      */
     public $reactionService;
 
     /**
      * Create a new instance of the controller.
-     *
-     * @param  \Firefly\Services\ReactionService  $reactionService
      */
     public function __construct(ReactionService $reactionService)
     {
