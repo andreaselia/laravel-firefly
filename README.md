@@ -1,7 +1,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/AndreasElia/laravel-firefly.svg)](https://packagist.org/packages/AndreasElia/laravel-firefly)
 [![PHP version](https://img.shields.io/packagist/php-v/AndreasElia/laravel-firefly.svg)](https://packagist.org/packages/AndreasElia/laravel-firefly)
 [![License](https://img.shields.io/packagist/l/AndreasElia/laravel-firefly.svg)](https://packagist.org/packages/AndreasElia/laravel-firefly)
-[![Tests](https://github.com/andreaselia/laravel-firefly/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/andreaselia/laravel-firefly/actions/workflows/tests.yml)
+[![Tests](https://github.com/andreaselia/laravel-firefly/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/andreaselia/laravel-firefly/actions/workflows/tests.yml)
 
 ![Laravel Firefly Logo](/logo.png?raw=true "Laravel Firefly Logo")
 
