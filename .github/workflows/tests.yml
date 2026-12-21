@@ -43,3 +43,13 @@ jobs:
 
       - name: Run tests
         run: vendor/bin/phpunit
+  status:
+    needs: tests
+    if: always()
+    runs-on: ubuntu-latest
+    name: Tests passed
+    steps:
+      - name: Check the matrix result
+        run: |
+          echo "tests: ${{ needs.tests.result }}"
+          test "${{ needs.tests.result }}" = "success"
