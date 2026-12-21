@@ -29,7 +29,7 @@
             <!-- Is Private? -->
             <div class="block mt-4">
                 <label for="is_private" class="inline-flex items-center">
-                    <input id="is_private" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" name="is_private">
+                    <input id="is_private" type="checkbox" class="rounded-sm border-gray-300 text-indigo-600 shadow-xs focus:border-indigo-300 focus:ring-3 focus:ring-indigo-200/50" name="is_private">
                     <span class="ml-2 text-sm text-gray-600">{{ __('Is Private?') }}</span>
                 </label>
             </div>

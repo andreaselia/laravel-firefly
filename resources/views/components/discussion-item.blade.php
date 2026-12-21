@@ -2,7 +2,7 @@
 
 <a class="block" href="{{ route('firefly.discussion.show', [$discussion->id, $discussion->slug]) }}">
     <x-card>
-        <div class="flex flex-col sm:flex-row flex-grow justify-between sm:items-center">
+        <div class="flex flex-col sm:flex-row grow justify-between sm:items-center">
             <div>
                 <h3 class="text-lg leading-6 font-medium text-gray-900">{{ $discussion->title }}</h3>
 

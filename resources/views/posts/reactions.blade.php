@@ -23,7 +23,7 @@
         x-show="open"
         @click.outside="close($refs.button)"
         style="display: none; width: 24.85rem;"
-        class="absolute left-0 mt-2 p-4 bg-white shadow-md border border-gray-100 max-h-64 overflow-scroll rounded z-50"
+        class="absolute left-0 mt-2 p-4 bg-white shadow-md border border-gray-100 max-h-64 overflow-scroll rounded-sm z-50"
     >
         <template x-for="ecategory in categories" :key="ecategory.category">
             <button
