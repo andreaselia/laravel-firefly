@@ -48,7 +48,5 @@
                 "Firefly\\FireflyServiceProvider"
             ]
         }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }
 }
