@@ -5,7 +5,6 @@ namespace Firefly;
 use Firefly\Console\Commands\AddInitialPostFlags;
 use Firefly\Events\PostAdded;
 use Firefly\Listeners\NotifyWatchersPostAdded;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -64,25 +63,6 @@ class FireflyServiceProvider extends ServiceProvider
     protected function loadViews()
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'firefly');
-
-        Blade::component('firefly::components.button', 'button');
-        Blade::component('firefly::components.input', 'input');
-        Blade::component('firefly::components.textarea', 'textarea');
-        Blade::component('firefly::components.label', 'label');
-        Blade::component('firefly::components.card', 'card');
-        Blade::component('firefly::components.no-results', 'no-results');
-        Blade::component('firefly::components.validation-errors', 'validation-errors');
-        Blade::component('firefly::components.icon', 'icon');
-        Blade::component('firefly::components.tag', 'tag');
-        Blade::component('firefly::components.header', 'header');
-        Blade::component('firefly::components.discussion-item', 'discussion-item');
-        Blade::component('firefly::components.discussion-options', 'discussion-options');
-        Blade::component('firefly::components.group-options', 'group-options');
-        Blade::component('firefly::components.group-item', 'group-item');
-        Blade::component('firefly::components.post-item', 'post-item');
-        Blade::component('firefly::components.quill-js', 'quill-js');
-        Blade::component('firefly::components.rich-textarea', 'rich-textarea');
-        Blade::component('firefly::components.search', 'search');
     }
 
     /**

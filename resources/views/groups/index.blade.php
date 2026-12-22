@@ -8,22 +8,22 @@
 
     @if (Auth::check() && Auth::user()->can('create', \Firefly\Models\Group::class))
         <a href="{{ route('firefly.group.create') }}">
-            <x-button type="button">
+            <x-firefly::button type="button">
                 {{ __('New Group') }}
-            </x-button>
+            </x-firefly::button>
         </a>
     @endif
 </div>
 
 @if (! $groups->count())
-    <x-no-results>
+    <x-firefly::no-results>
         {{ __('There are no groups; You could be the first to create one.') }}
-    </x-no-results>
+    </x-firefly::no-results>
 @endif
 
 <div class="mt-4 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
     @foreach ($groups as $group)
-        <x-group-item :group="$group" />
+        <x-firefly::group-item :group="$group" />
     @endforeach
 </div>
 

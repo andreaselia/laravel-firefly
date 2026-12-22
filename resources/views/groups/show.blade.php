@@ -10,34 +10,34 @@
         </div>
 
         @if ($group->is_private)
-            <x-icon name="private" />
+            <x-firefly::icon name="private" />
         @endif
     </div>
 
     @if (Auth::check() && Auth::user()->can('create', \Firefly\Models\Discussion::class))
         <div class="flex space-x-2">
             <a href="{{ route('firefly.discussion.create', $group) }}">
-                <x-button>
+                <x-firefly::button>
                     {{ __('New Discussion') }}
-                </x-button>
+                </x-firefly::button>
             </a>
 
-            <x-group-options :group="$group" />
+            <x-firefly::group-options :group="$group" />
         </div>
     @endif
 </div>
 
 @if (! $discussions->count())
-    <x-no-results>
+    <x-firefly::no-results>
         {{ __('There are no discussions; You could be the first to create one.') }}
-    </x-no-results>
+    </x-firefly::no-results>
 @endif
 
 <div class="space-y-5">
-    <x-search :search="$search" />
+    <x-firefly::search :search="$search" />
 
     @foreach ($discussions as $discussion)
-        <x-discussion-item :discussion="$discussion" :show-groups="false" />
+        <x-firefly::discussion-item :discussion="$discussion" :show-groups="false" />
     @endforeach
 </div>
 @endsection

@@ -37,7 +37,7 @@
             </button>
         </template>
 
-        <x-input id="search" class="block my-2 w-full" type="search" x-model="search" placeholder="{{ __('Search for an emoji...') }}" />
+        <x-firefly::input id="search" class="block my-2 w-full" type="search" x-model="search" placeholder="{{ __('Search for an emoji...') }}" />
 
         <div class="grid grid-cols-6 gap-2">
             <template x-for="emoji in filteredEmojis" :key="emoji.emoji">

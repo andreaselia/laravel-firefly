@@ -30,7 +30,7 @@
     @endif
 </head>
 <body class="bg-white font-sans antialiased text-gray-900">
-    <x-header />
+    <x-firefly::header />
 
     <main class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

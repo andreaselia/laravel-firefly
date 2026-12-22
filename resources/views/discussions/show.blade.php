@@ -13,58 +13,58 @@
 
         <div class="flex space-x-1">
             @if ($discussion->is_private)
-                <x-icon name="private" />
+                <x-firefly::icon name="private" />
             @endif
 
             @if ($discussion->pinned_at)
-                <x-icon name="pin" />
+                <x-firefly::icon name="pin" />
             @endif
 
             @if ($discussion->locked_at)
-                <x-icon name="lock" />
+                <x-firefly::icon name="lock" />
             @endif
         </div>
     </div>
 
     @if (Auth::check())
-        <x-discussion-options :discussion="$discussion" />
+        <x-firefly::discussion-options :discussion="$discussion" />
     @endif
 </div>
 
 <div class="space-y-5">
-    <x-search :search="$search" />
+    <x-firefly::search :search="$search" />
 
     @if (! $posts->count())
-        <x-no-results>
+        <x-firefly::no-results>
             {{ __('There are no posts; You could be the first to create one.') }}
-        </x-no-results>
+        </x-firefly::no-results>
     @endif
 
     @foreach ($posts as $post)
-        <x-post-item :post="$post" />
+        <x-firefly::post-item :post="$post" />
     @endforeach
 </div>
 
 @can ('reply', $discussion)
-    <x-card class="mt-5">
-        <x-validation-errors class="mb-4" :errors="$errors" />
+    <x-firefly::card class="mt-5">
+        <x-firefly::validation-errors class="mb-4" :errors="$errors" />
 
         <form action="{{ route('firefly.post.store', [$discussion->id, $discussion->slug]) }}" method="POST">
             @csrf
 
             <div>
-                <x-label for="content" :value="__('Content')" />
+                <x-firefly::label for="content" :value="__('Content')" />
 
-                <x-rich-textarea />
+                <x-firefly::rich-textarea />
             </div>
 
             <div class="mt-4">
-                <x-button id="submit">
+                <x-firefly::button id="submit">
                     {{ __('Submit') }}
-                </x-button>
+                </x-firefly::button>
             </div>
         </form>
-    </x-card>
-    <x-quill-js />
+    </x-firefly::card>
+    <x-firefly::quill-js />
 @endcan
 @endsection

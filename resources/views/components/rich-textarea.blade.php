@@ -5,7 +5,7 @@
     <input id="formatting" type="hidden" name="formatting" value="rich">
     <div id="content">{!! Firefly\Support\HtmlSanitizer::purify(old('content', $value)) !!}</div>
 @else
-    <x-textarea id="content" class="block mt-1 w-full" type="text" name="content" required autofocus>
+    <x-firefly::textarea id="content" class="block mt-1 w-full" type="text" name="content" required autofocus>
         {{ old('content', $value) }}
-    </x-textarea>
+    </x-firefly::textarea>
 @endif
