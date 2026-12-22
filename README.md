@@ -27,6 +27,14 @@ Publish package files (config, migrations, assets and views):
 php artisan vendor:publish --provider="Firefly\FireflyServiceProvider"
 ```
 
+When you update the package, publish the assets again so the compiled CSS and JavaScript match the views:
+
+```bash
+php artisan vendor:publish --tag=firefly-assets --force
+```
+
+Applications created on Laravel 8.6 or later do this on their own: their `composer.json` runs `vendor:publish --tag=laravel-assets --force` after every `composer update`, and the package tags its assets with `laravel-assets`.
+
 Run the migrations:
 
 ```bash
