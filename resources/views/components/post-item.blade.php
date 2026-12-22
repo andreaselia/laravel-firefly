@@ -1,6 +1,6 @@
 @props(['post'])
 
-<x-card>
+<x-firefly::card>
     <div class="flex justify-between items-center">
         <div class="text-sm text-gray-500">
             {{ __('Posted by') }} {{ $post->user->name }} &#8226; {{ $post->created_at->diffForHumans() }}
@@ -73,5 +73,5 @@
     @can('react', $post)
         @include('firefly::posts.reactions')
     @endcan
-</x-card>
+</x-firefly::card>
 

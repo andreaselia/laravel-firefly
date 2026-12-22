@@ -5,24 +5,24 @@
     {{ __('New Group') }}
 </h2>
 
-<x-card class="mt-4">
-    <x-validation-errors class="mb-4" :errors="$errors" />
+<x-firefly::card class="mt-4">
+    <x-firefly::validation-errors class="mb-4" :errors="$errors" />
 
     <form method="POST" action="{{ route('firefly.group.store') }}">
         @csrf
 
         <!-- Name -->
         <div>
-            <x-label for="name" :value="__('Name')" />
+            <x-firefly::label for="name" :value="__('Name')" />
 
-            <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus />
+            <x-firefly::input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus />
         </div>
 
         <!-- Color -->
         <div class="mt-4">
-            <x-label for="color" :value="__('Color')" />
+            <x-firefly::label for="color" :value="__('Color')" />
 
-            <x-input id="color" class="block mt-1 w-full" type="text" name="color" :value="old('color')" required />
+            <x-firefly::input id="color" class="block mt-1 w-full" type="text" name="color" :value="old('color')" required />
         </div>
 
         @if (config('firefly.private_groups'))
@@ -36,10 +36,10 @@
         @endif
 
         <div class="mt-4">
-            <x-button>
+            <x-firefly::button>
                 {{ __('Submit') }}
-            </x-button>
+            </x-firefly::button>
         </div>
     </form>
-</x-card>
+</x-firefly::card>
 @endsection

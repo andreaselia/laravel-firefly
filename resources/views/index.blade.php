@@ -5,17 +5,17 @@
     {{ __('Discussions') }}
 </h2>
 
-<x-search :search="$search" />
+<x-firefly::search :search="$search" />
 
 @if (! $discussions->count())
-    <x-no-results>
+    <x-firefly::no-results>
         {{ __('There are no groups; You could be the first to create one.') }}
-    </x-no-results>
+    </x-firefly::no-results>
 @endif
 
 <div class="mt-4 space-y-5">
     @foreach ($discussions as $discussion)
-        <x-discussion-item :discussion="$discussion" />
+        <x-firefly::discussion-item :discussion="$discussion" />
     @endforeach
 </div>
 

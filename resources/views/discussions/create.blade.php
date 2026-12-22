@@ -5,33 +5,33 @@
     {{ __('New Discussion') }}
 </h2>
 
-<x-card class="mt-4">
-    <x-validation-errors class="mb-4" :errors="$errors" />
+<x-firefly::card class="mt-4">
+    <x-firefly::validation-errors class="mb-4" :errors="$errors" />
 
     <form method="POST" action="{{ route('firefly.discussion.store', $group) }}">
         @csrf
 
         <!-- Title -->
         <div>
-            <x-label for="title" :value="__('Title')" />
+            <x-firefly::label for="title" :value="__('Title')" />
 
-            <x-input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title')" required autofocus />
+            <x-firefly::input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title')" required autofocus />
         </div>
 
         <!-- Content -->
         <div class="mt-4">
-            <x-label for="content" :value="__('Content')" />
+            <x-firefly::label for="content" :value="__('Content')" />
 
-            <x-rich-textarea />
+            <x-firefly::rich-textarea />
         </div>
 
         <div class="mt-4">
-            <x-button id="submit">
+            <x-firefly::button id="submit">
                 {{ __('Submit') }}
-            </x-button>
+            </x-firefly::button>
         </div>
     </form>
 
-    <x-quill-js />
-</x-card>
+    <x-firefly::quill-js />
+</x-firefly::card>
 @endsection

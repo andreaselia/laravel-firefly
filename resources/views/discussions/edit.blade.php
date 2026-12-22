@@ -16,8 +16,8 @@
     {{ __('Edit Discussion') }}
 </h2>
 
-<x-card class="mt-4">
-    <x-validation-errors class="mb-4" :errors="$errors" />
+<x-firefly::card class="mt-4">
+    <x-firefly::validation-errors class="mb-4" :errors="$errors" />
 
     <form method="POST" action="{{ route('firefly.discussion.update', [$discussion->id, $discussion->slug]) }}">
         @method('PUT')
@@ -25,16 +25,16 @@
 
         <!-- Title -->
         <div>
-            <x-label for="title" :value="__('Title')" />
+            <x-firefly::label for="title" :value="__('Title')" />
 
-            <x-input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title', $discussion->title)" required autofocus />
+            <x-firefly::input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title', $discussion->title)" required autofocus />
         </div>
 
         <div class="mt-4">
-            <x-button>
+            <x-firefly::button>
                 {{ __('Submit') }}
-            </x-button>
+            </x-firefly::button>
         </div>
     </form>
-</x-card>
+</x-firefly::card>
 @endsection

@@ -168,6 +168,16 @@ protected $policies = [
 
 Learn more about Laravel policies [here](https://laravel.com/docs/8.x/authorization#registering-policies).
 
+## Upgrading
+
+### 5.0
+
+Firefly's Blade components are now namespaced, so the package no longer claims `<x-button>`, `<x-card>`, `<x-icon>` and friends inside your application. Nothing changes unless you published the views. If you did, rename the tags in your copies:
+
+```bash
+perl -pi -e 's/<(\/?)x-(button|card|discussion-item|discussion-options|group-item|group-options|header|icon|input|label|no-results|post-item|quill-js|rich-textarea|search|tag|textarea|validation-errors)(?![a-z0-9-])/<$1x-firefly::$2/g' $(find resources/views/vendor/firefly -name '*.blade.php')
+```
+
 ## Contributing
 
 You're more than welcome to submit a pull request, or if you're not feeling up to it - create an issue so someone else can pick it up.

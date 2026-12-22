@@ -14,8 +14,8 @@
     {{ __('Edit Post') }}
 </h2>
 
-<x-card class="mt-4">
-    <x-validation-errors class="mb-4" :errors="$errors" />
+<x-firefly::card class="mt-4">
+    <x-firefly::validation-errors class="mb-4" :errors="$errors" />
 
     <form method="POST" action="{{ route('firefly.post.update', [$post->discussion->id, $post->discussion->slug, $post]) }}">
         @method('PUT')
@@ -23,18 +23,18 @@
 
         <!-- Content -->
         <div>
-            <x-label for="content" :value="__('Content')" />
+            <x-firefly::label for="content" :value="__('Content')" />
 
-            <x-rich-textarea :value="$post->content" />
+            <x-firefly::rich-textarea :value="$post->content" />
         </div>
 
         <div class="mt-4">
-            <x-button id="submit">
+            <x-firefly::button id="submit">
                 {{ __('Submit') }}
-            </x-button>
+            </x-firefly::button>
         </div>
 
-        <x-quill-js />
+        <x-firefly::quill-js />
     </form>
-</x-card>
+</x-firefly::card>
 @endsection
